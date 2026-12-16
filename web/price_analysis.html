@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderLane | Food delivery pricing analysis · Merline Princy J</title>
+<style>
+:root{--bg:#f1f7f4;--ink:#103434;--deep:#033e3e;--teal:#00766c;--gold:#ffca54;--muted:#526e6b;--border:#d8e5de;--peach:#c25c24;--blue:#2268a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",Arial,"DejaVu Sans",sans-serif;font-variant-numeric:tabular-nums}
+nav,.flex,main,footer,.brand,.actions,.legend,.controls{display:flex;align-items:center;gap:14px}
+header{background:var(--deep);color:white}nav,main,footer{width:min(1160px,93%);margin:auto}nav{min-height:77px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:750;letter-spacing:-1px;font-size:25px;gap:9px}.brand svg{color:var(--gold)}.credit{font-size:13px;color:#c7dfdd}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--border);background:#fff;border-radius:9px;padding:9px 13px}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--teal);background:#edf7f4}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dc982b;outline-offset:3px}
+.actions{gap:5px}.actions button{background:transparent;color:#d3e8e4;border-color:transparent;font-weight:620;font-size:14px}.actions button:hover{background:#155552}
+.actions button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+main{flex-direction:column;align-items:stretch;gap:20px;padding:34px 0 14px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.3px;line-height:1.17;margin:6px 0}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:17px}
+p,small,footer{color:var(--muted)}small,.small{font-size:13px}.eyebrow,th{font-size:11px;font-weight:750;letter-spacing:1.25px;color:var(--teal);text-transform:uppercase}
+.flex,footer{justify-content:space-between;flex-wrap:wrap}.controls{flex-wrap:wrap;gap:9px}select,input{font-size:14px}label{font-size:14px}
+.cards{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}.card,article{padding:22px 24px;background:white;border-radius:17px;border:1px solid var(--border)}
+.card{display:flex;flex-direction:column;justify-content:center;gap:6px}.val{font-size:36px;line-height:1.23;font-weight:730;letter-spacing:-1.4px}.val span{font-size:18px;letter-spacing:0}
+.hero{background:linear-gradient(113deg,var(--deep),#07655a);color:white;border:0}.hero .val{color:var(--gold)}.hero p{color:#d8eeea}.hero .eyebrow{color:white}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{min-width:0}article>p{font-size:14px;margin:5px 0 12px}
+.legend{font-size:12px;gap:18px;margin:15px 0 10px}.legend span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--peach);display:inline-block;margin-right:6px}
+.legend .z:before{background:var(--blue)}.bar{display:grid;width:100%;align-items:center;grid-template-columns:86px 1fr 65px;gap:8px;text-align:left;border:1px solid transparent;padding:6px 5px;font-size:14px}
+.bar[aria-pressed=true]{background:#e5f4ef;border-color:#a2d6c9}.bar b{font-size:13px;text-align:right}
+.axis{height:20px;position:relative;background:linear-gradient(90deg, transparent 49.7%,#a5bcb9 49.7%,#a5bcb9 50.3%,transparent 50.3%)}
+.axis i{position:absolute;top:3px;height:14px;border-radius:3px}.track{height:10px;background:#ebf1ef;border-radius:3px;overflow:hidden}.track i{display:block;height:100%;background:var(--teal)}
+.comp{display:grid;align-items:center;grid-template-columns:106px 1fr 76px;font-size:14px;gap:8px;padding:6px 0}.comp b{text-align:right}
+.net{border-top:1px solid var(--border);margin:9px 0;padding-top:10px;font-weight:700;font-size:14px}.note{padding:14px 18px;background:#e4f2ed;color:#214b44;border-left:3px solid var(--teal);border-radius:0 10px 10px 0;font-size:14px}
+.tablewrap{overflow:auto;margin-top:16px;max-height:510px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}th,td{padding:11px 12px;border-bottom:1px solid var(--border)}
+th{letter-spacing:.8px;position:sticky;top:0;background:#f1f7f4;z-index:1}td:first-child{font-weight:640}tr:hover td{background:#f8fbfa}.right{text-align:right}.chip{font-size:13px;font-weight:600;color:var(--teal);background:#e6f4ee;padding:3px 9px;border-radius:6px}.flag{background:#fff1da;color:#884507}
+a,summary{color:var(--teal);font-weight:620}summary{padding:3px 0}details{margin-top:12px}details p{font-size:14px;margin:9px 0}
+footer{font-size:13px;padding:15px 0 28px}input{max-width:100%}input[type=checkbox]{accent-color:var(--teal)}.scroll{font-size:12px;display:none}.case{display:grid;gap:16px}.case td:last-child{white-space:normal;min-width:200px}
+@media(max-width:1050px){.credit{display:none}}
+@media(max-width:930px){.credit{display:none}.cards{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}.split{grid-template-columns:1fr}.scroll{display:block}.card,article{padding:17px}.bar{padding:8px 3px}.val{font-size:30px}}
+@media(max-width:830px){nav{padding:14px 0;gap:10px}.actions{gap:3px;width:100%;flex-wrap:wrap}.actions button{font-size:12px;padding:7px 4px;flex:1 0 44%;white-space:nowrap}.card{padding:14px}.card p{font-size:13px}.cards{gap:9px}.val{font-size:26px}.eyebrow{font-size:10px}.legend{gap:10px}.val span{font-size:14px}main{padding-top:20px;gap:14px}.comp{grid-template-columns:91px 1fr 64px}.card .val{overflow-wrap:anywhere}.bar{grid-template-columns:76px 1fr 56px}.brand{font-size:23px}}
+</style></head>
+<body>
+<header><nav aria-label="Report views">
+<div class="brand"><svg width="38" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 26h40m-35 5h31M8 21a16 16 0 0 1 32 0z" fill="currentColor"/><path d="M21 2h5M1 16h4m-1-6h4m-1-6h6"/><path d="M15 16q2-5 7-6" stroke="#034442" stroke-width="2"/></svg>OrderLane</div>
+<div class="actions"><button data-mode="pricing" aria-pressed="true">Price comparison</button><button data-mode="cases" aria-pressed="false">2026 checkouts</button><button data-mode="audit" aria-pressed="false">Bill audit</button><button data-mode="market" aria-pressed="false">16 apps</button><button data-mode="storeView" aria-pressed="false">App ratings</button></div>
+<span class="credit">Analysis by Merline Princy J</span></nav></header>
+<main id="content"><noscript>Enable JavaScript to explore the local report. The project also includes CSV tables and a PDF brief.</noscript></main>
+<footer><span>OrderLane &nbsp; / &nbsp; Merline Princy J &nbsp; / &nbsp; India</span><span>Historical prices in INR &nbsp; · &nbsp; No live transactions</span></footer>
+<script id="raw" type="application/json">__ORDERS__</script>
+<script>
+"use strict";
+const {pairs,bills,summary,growth,coverage,ratings}=JSON.parse(document.getElementById('raw').textContent);
+const $=s=>document.querySelector(s), main=$('#content'), all='All cities';
+let city=all, mode='pricing', query='', scenario=false, flagged=false, platform='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'−':'')+'₹'+(Math.abs(n)/100).toLocaleString('en-IN',{minimumFractionDigits:n%100?2:0,maximumFractionDigits:2});
+const signed=n=>(n>0?'+':'')+money(n);
+const sum=(a,k)=>a.reduce((v,x)=>v+x[k],0);
+const options=(items,current)=>items.map(i=>`<option ${i===current?'selected':''}>${esc(i)}</option>`).join('');
+const card=(label,value,note,hero='')=>`<div class="card ${hero}"><div class="eyebrow">${label}</div><div class="val">${value}</div><p>${note}</p></div>`;
+const source=b=>`<a target="_blank" rel="noopener noreferrer" href="${esc(b.source_url)}">${esc(b.source)} ↗</a>`;
+const table=(headers,rows)=>`<div class="tablewrap"><table><thead><tr>${headers.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.join('')||'<tr><td colspan="9">No matching rows. Try a different filter.</td></tr>'}</tbody></table></div><small class="scroll">Scroll across to view all columns.</small>`;
+const lower=(a,b)=>a<b?'Swiggy':a>b?'Zomato':'Tie';
+function price(){
+ const sel=pairs.filter(r=>city===all||r.city===city);
+ const v=summary.find(s=>s.scope===city), cities=summary.filter(s=>s.scope!==all);
+ const n=sel.length, baseline=lower(v.swiggy_total,v.zomato_total), maxGap=Math.max(...cities.map(c=>Math.abs(c.gap)),1);
+ const gaps=sel.map(r=>Math.abs(r.gap)).sort((a,b)=>a-b);
+ const median=(gaps[Math.floor(n/2)]+gaps[Math.floor((n-1)/2)])/2;
+ const comps=[['Items',v.food],['Delivery',v.delivery],['Other fees',v.fees],['Tax',v.tax],['Discounts',v.discounts]];
+ if(v.residual)comps.push(['Residual',v.residual]);
+ const largest=Math.max(...comps.map(c=>Math.abs(c[1])),1);
+ const context=city===all?'the full sample':esc(city);
+ main.innerHTML=`<div class="flex"><div><div class="eyebrow">India &nbsp; / &nbsp; May 2023 survey &nbsp; / &nbsp; ${n} baskets</div>
+ <h1>Is one app always cheaper?</h1><p>Compare one default app with choosing the lower checkout price each time.</p></div>
+ <label>City &nbsp; <select id="scope">${options(summary.map(s=>s.scope),city)}</select></label></div>
+ <section class="cards">${card('Potential saving',money(v.saving)+' <span> / '+Number(v.saving_pct).toFixed(2)+'%</span>',`${money(v.basket_total)} by basket vs ${money(v.single_total)} on ${baseline==='Tie'?'either app':baseline} alone.`,'hero')}
+ ${card('Swiggy total',money(v.swiggy_total),`Lower on ${v.swiggy_wins} of ${n} baskets`)}
+ ${card('Zomato total',money(v.zomato_total),`Lower on ${v.zomato_wins} of ${n} baskets`)}</section>
+ <section class="split"><article><h2>Where did each app cost less?</h2><p>Five baskets per city. Select a row to filter the report.</p>
+ <div class="legend"><span>Swiggy cheaper</span><span class="z">Zomato cheaper</span></div>
+ ${cities.map(c=>`<button class="bar" aria-label="${esc(c.scope)}, ${lower(c.swiggy_total,c.zomato_total)} lower by ${money(Math.abs(c.gap))}" data-city="${esc(c.scope)}" aria-pressed="${city===c.scope}">${esc(c.scope)}<span class="axis"><i style="${c.gap<0?'right:50%;background:var(--peach)':'left:50%;background:var(--blue)'};width:${Math.abs(c.gap)*49/maxGap}%"></i></span><b>${money(Math.abs(c.gap))}</b></button>`).join('')}
+ <div class="net">Median gap per basket in ${context} &nbsp; ${money(median)}</div></article>
+ <article><h2>What explains the price gap?</h2><p>Swiggy minus Zomato in ${context}. Negative values favour Swiggy.</p>
+ ${comps.map(([label,amt])=>`<div class="comp">${label}<div class="track"><i style="width:${Math.abs(amt)*100/largest}%;background:${amt<0?'var(--peach)':'var(--blue)'}"></i></div><b>${signed(amt)}</b></div>`).join('')}
+ <div class="net flex"><span>Net difference</span><span>${signed(v.gap)}</span></div>
+ <small>Before explicit discounts, the gap was ${signed(v.gap-v.discounts)}. Adding them back changes the cheaper app for ${v.reversals} of ${n} baskets.</small></article></section>
+ ${city===all?`<div class="note"><b>A simpler strategy.</b> Using the cheaper app in each city would have cost ${money(sum(cities,'single_total'))}. Comparing every basket would have saved another ${money(sum(cities,'single_total')-v.basket_total)}. Both estimates use hindsight.</div>`:''}
+ <article><div class="flex"><h2>Basket details</h2><div class="controls"><input type="search" id="find" aria-label="Filter restaurants" placeholder="Find a restaurant" value="${esc(query)}"><label><input type="checkbox" id="add" ${scenario?'checked':''}> Add back discounts</label></div></div>
+ <p id="context"></p><div id="results"></div></article>
+ <div class="note"><b>How to read the result.</b> The comparison assumes each survey basket is purchased once and switching costs nothing. Exact items, membership and checkout times were undisclosed. This sample cannot establish national sales or current prices. ${source(bills.find(b=>b.comparison_id===sel[0].comparison_id))}</div>`;
+ $('#scope').onchange=e=>{city=e.target.value;query='';price()};
+ document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{city=city===b.dataset.city?all:b.dataset.city;query='';price()});
+ $('#find').oninput=e=>{query=e.target.value;list()};$('#add').onchange=e=>{scenario=e.target.checked;list()};
+ function list(){
+  const rows=sel.filter(r=>r.outlet.toLowerCase().includes(query.toLowerCase().trim())).map(r=>{
+   const a=scenario?r.swiggy_addback:r.swiggy,b=scenario?r.zomato_addback:r.zomato;
+   return [Math.abs(a-b),`<tr><td>${esc(r.outlet)}</td><td>${esc(r.city)}</td><td>${money(a)}</td><td>${money(b)}</td><td>${money(Math.abs(a-b))}</td><td><span class="chip">${lower(a,b)}</span></td><td>${esc(r.comparison_id)}</td></tr>`]});
+  $('#context').textContent=rows.length+' of '+n+' rows · '+(scenario?'Table only. Explicit discounts added back, other charges held fixed.':'Reported checkouts, largest absolute gap first. Search affects this table only.');
+  $('#results').innerHTML=table(['Outlet','City','Swiggy','Zomato','Gap','Lower price','ID'],rows.sort((a,b)=>b[0]-a[0]).map(r=>r[1]));
+ }list();
+}
+
+function storeView(){
+ const days=[...new Set(ratings.map(r=>r.day))].sort().reverse();
+ main.innerHTML=`<div class="flex"><div><div class="eyebrow">App Store &nbsp; / &nbsp; India &nbsp; / &nbsp; iOS</div>
+ <h1>How do users rate each app?</h1><p>Public ratings for the selected day. Counts are cumulative.</p></div>
+ <div class="controls"><label>Day &nbsp; <select id="ratingday">${options(days,days[0])}</select></label>
+ <label>Rank by &nbsp; <select id="rankmetric"><option value="volume_rank">Rating count</option><option value="star_rank">Average stars</option></select></label></div></div>
+ <section class="cards" id="highlights"></section>
+ <article><h2>All 16 listings</h2><p id="readtime"></p><div id="ratingrows"></div></article>
+ <div class="note"><b>Scope.</b> A rating can cover the entire app, including other services. Rating volume cannot measure orders or sales. Equal values share a rank. Each change compares two adjacent calendar days. A dash means the data needed for that value was unavailable.</div>`;
+ function update(){
+  const date=$('#ratingday').value,rank=$('#rankmetric').value,rows=ratings.filter(r=>r.day===date);
+  const active=rows.filter(r=>r.rating_count!=null),empty=rows.filter(r=>r.rating_count==null);
+  const names=k=>active.filter(r=>r[k]===1).map(r=>esc(r.platform)).join(' &amp; ');
+  const count=x=>x.toLocaleString('en-IN'),change=x=>x===null?'—':(x>0?'+':'')+count(x);
+  const peak=Math.max(...active.map(a=>a.rating_count)),stars=Math.max(...active.map(a=>a.stars));
+  $('#highlights').innerHTML=card('Listing coverage',active.length+' <span> / '+rows.length+'</span>',empty.length?empty.map(q=>esc(q.platform)).join(', ')+' unranked':'Every listing returned a rating','hero')+
+     card('Most ratings',count(peak),names('volume_rank'))+
+     card('Highest average',stars.toFixed(2)+' <span>/ 5</span>',names('star_rank'));
+  $('#readtime').textContent='Snapshot on '+new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(active[0].checked_utc))+' IST. Open any app name to check its India listing.';
+  rows.sort((a,b)=>(a[rank]??Infinity)-(b[rank]??Infinity)||a.platform.localeCompare(b.platform));
+  $('#ratingrows').innerHTML=table(['Rank','App','Avg. stars','Rating count','Count change','Star change'],rows.map(r=>`<tr><td>${r[rank]??'—'}</td><td>${source({source:r.platform,source_url:r.url})}</td><td>${r.stars===null?'—':r.stars.toFixed(2)}</td><td>${r.rating_count===null?'Unranked':count(r.rating_count)}</td><td>${change(r.change_count)}</td><td>${change(r.change_stars)}</td></tr>`));
+ }
+ $('#ratingday').onchange=update;$('#rankmetric').onchange=update;update();
+}
+
+function market(year=2026){
+ const years=[...new Set(growth.map(r=>r.fiscal_end))];
+ const annual=growth.filter(r=>r.fiscal_end===year);
+ function trend(app){
+  const rows=growth.filter(r=>r.platform===app),b=rows.find(r=>r.fiscal_end===year);
+  return `<article><div class="eyebrow">${esc(app)} · FY${year}</div><h2>${b.orders_m} million orders</h2>
+   <p>${esc(b.basis)} · ${b.yoy_pct===null?'No prior year in sample':b.yoy_pct.toFixed(2)+'% growth YoY'}</p>
+   ${rows.map(r=>`<div class="comp" style="font-weight:${r.fiscal_end===year?700:400}">FY${r.fiscal_end}<div class="track"><i style="width:${r.orders_m/Math.max(...growth.map(g=>g.orders_m))*100}%;background:${r.fiscal_end===year?'var(--teal)':'#90c3b9'}"></i></div><b>${r.orders_m}M</b></div>`).join('')}</article>`;
+ }
+ main.innerHTML=`<div class="flex"><div><div class="eyebrow">Market coverage · India · 16 apps</div><h1>Which order counts can we compare?</h1><p>Track year-over-year growth within each platform. Fiscal years end in March.</p></div>
+ <label>Fiscal year &nbsp; <select id="year">${options(years,year)}</select></label></div>
+ <div class="note"><b>Two annual series, two definitions.</b> Zomato includes cancelled orders. Swiggy counts completed deliveries. A nationwide ranking by completed orders needs comparable data for every app.</div>
+ <section class="split">${annual.map(r=>trend(r.platform)).join('')}</section>
+ <article><div class="flex"><h2>Evidence across all 16 platforms</h2><label>Category &nbsp; <select id="category">${options(['All categories',...new Set(coverage.map(a=>a.category))],'All categories')}</select></label></div><p>This inventory covers the entire dataset. A dash means annual volume is unavailable in the source.</p>
+ <div id="inventory"></div></article>
+ <div class="note">The annual time series comes from ${source({...growth[0],source:'Exhibit 3.37, SEBI-hosted filing'})}. Coverage links describe what each platform or publisher disclosed. Daily milestones, brand revenue, city counts and user counts stay separate from annual order volume.</div>`;
+ $('#year').onchange=e=>market(Number(e.target.value));
+ function inventory(category){
+  const rows=coverage.filter(a=>category==='All categories'||a.category===category);
+  $('#inventory').innerHTML=table(['App','Category','Available measure','Period','Annual series','Source'],rows.map(a=>`<tr><td>${esc(a.platform)}</td><td>${esc(a.category)}</td><td>${esc(a.reported_measure)}</td><td>${esc(a.period)}</td><td>${a.years_available?a.years_available+' years':'—'}</td><td>${source(a)}</td></tr>`));
+ }
+ $('#category').onchange=e=>inventory(e.target.value);inventory('All categories');
+}
+
+function cases(){
+ const rows=bills.filter(b=>b.date_basis==='Checkout date'), ids=[...new Set(rows.map(b=>b.comparison_id))];
+ main.innerHTML=`<div><div class="eyebrow">India &nbsp; / &nbsp; 2026 case studies</div><h1>Two checkouts, different offers</h1><p>Each comparison stands on its own. Fee waivers, memberships and coupons vary by platform.</p></div>
+ <section class="case">${ids.map(id=>{
+  const group=rows.filter(r=>r.comparison_id===id),lead=group[0];
+  return `<article><div class="flex"><div><div class="eyebrow">${esc(lead.city)} · ${esc(lead.date)}</div><h2>${esc(lead.outlet)}</h2></div><span class="chip">Lowest &nbsp; ${esc(lead.platform)} · ${money(lead.checkout)}</span></div>
+  <p>${esc(lead.basket)}</p>${table(['Rank','App','Checkout','Above lowest','Offer conditions'],group.map(b=>`<tr><td>${b.price_rank}</td><td>${esc(b.platform)}</td><td><b>${money(b.checkout)}</b></td><td>${money(b.premium)}</td><td>${esc(b.conditions)}</td></tr>`))}
+  <details><summary>Show the bill components</summary>${table(['App','Items','Delivery','Fees','Tax','Discount','Calculated','Reported'],group.map(b=>`<tr><td>${esc(b.platform)}</td>${['food','delivery','fees','tax','discount','recomputed','checkout'].map(k=>'<td>'+money(b[k])+'</td>').join('')}</tr>`))}</details></article>`;
+ }).join('')}</section><div class="note">Prices are ranked by the reported checkout. Small differences from adding the bill components are shown in Bill audit. &nbsp; ${source(rows[0])}</div>`;
+}
+function audit(){
+ const exceptions=bills.filter(b=>b.needs_review), dist=bills.filter(b=>b.distance_km===null);
+ main.innerHTML=`<div><div class="eyebrow">Data quality &nbsp; / &nbsp; 2023 + 2026</div><h1>Do the bills add up?</h1><p>Items + delivery + other fees + tax − discounts = calculated checkout</p></div>
+ <section class="cards">${card('Bills reviewed',bills.length,`${new Set(bills.map(b=>b.comparison_id)).size} comparisons across ${new Set(bills.map(b=>b.platform)).size} apps`,'hero')}
+ ${card('Exact matches',bills.length-exceptions.length,'Checked to the nearest paise') }
+ ${card('Flagged',exceptions.length,`Largest difference of ${money(Math.max(...bills.map(b=>Math.abs(b.residual))))}`)}</section>
+ <article><div class="flex"><h2>Reconciliation by bill</h2><div class="controls">
+ <select aria-label="Platform" id="platform">${options(['All apps',...new Set(bills.map(b=>b.platform))],platform||'All apps')}</select>
+ <label><input type="checkbox" id="flag" ${flagged?'checked':''}> Flagged only</label></div></div>
+ <p>Difference = reported − calculated. The difference is retained even when it is less than one rupee.</p><div id="results"></div></article>
+ <div class="note">${dist.length} bills have no distance. These fields remain blank. No delivery cost was inferred from distance. Survey dates refer to publication, and the 2026 dates refer to checkout.</div>`;
+ $('#platform').onchange=e=>{platform=e.target.value==='All apps'?'':e.target.value;list()};
+ $('#flag').onchange=e=>{flagged=e.target.checked;list()};
+ function list(){
+ const list=bills.filter(b=>(!flagged||b.needs_review)&&(!platform||b.platform===platform)).sort((a,b)=>Math.abs(b.residual)-Math.abs(a.residual));
+ $('#results').innerHTML=table(['ID','City','App','Reported','Calculated','Difference','Status','Distance'],list.map(b=>`<tr><td>${esc(b.comparison_id)}</td><td>${esc(b.city)}</td><td>${esc(b.platform)}</td><td>${money(b.checkout)}</td><td>${money(b.recomputed)}</td><td>${signed(b.residual)}</td><td><span class="chip ${b.needs_review?'flag':''}">${b.needs_review?'Review':'Exact'}</span></td><td>${b.distance_km===null?'—':b.distance_km+' km'}</td></tr>`));
+ }list();
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
+ ({pricing:price,cases,audit,market,storeView})[mode]();
+});
+price();
+</script></body></html>

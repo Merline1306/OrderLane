@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore 16 food delivery platforms in India, compare App Store ratings and check reported food orders.">
+<title>OrderLane · India food delivery</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="courier.js"></script><script defer src="app.js"></script><script defer src="feed.js"></script>
+<link rel="stylesheet" href="board.css">
+<script defer src="board.js"></script>
+<link rel="stylesheet" href="studio.css">
+<script defer src="insights.js"></script><script defer src="sample.js"></script><script defer src="published.js"></script><script defer src="baskets.js"></script><script defer src="studio.js"></script><script defer src="reports.js"></script>
+</head>
+<body>
+<div class="shell" id="report">
+<aside>
+<div class="identity"><img src="logo.svg" width="47" height="42" alt="">OrderLane</div>
+<div class="boardhead"><h1>India’s food apps <span>16</span></h1>
+<label class="rankby"><select id="rankby" aria-label="Rank apps by"><option value="count">Number of ratings</option><option value="stars">Average rating</option><option value="orders" selected>Reported orders</option></select><span data-i="down"></span></label></div>
+<nav id="board" aria-label="16 food apps"></nav>
+<label id="archivetoggle"><input type="checkbox" id="includeArchive">Include last known ratings</label>
+<button class="boardfoot" data-do="sources"><span data-i="info"></span><span id="boardnote"></span></button>
+<div class="tools"><button class="live" data-do="feed"><span data-i="pulse"></span>Connect order feed</button>
+<button class="source" aria-label="Sources and method" data-do="sources"><span data-i="book"></span>Sources &amp; method</button></div>
+</aside>
+<main>
+<div id="navwrap"><nav id="tabs" aria-label="Analytics pages"></nav><button id="theme" aria-label="Toggle dark mode"></button></div>
+<header>
+<button id="selectedapp" data-do="current" aria-label="Show selected app details"></button>
+<div class="right"><div class="choice">
+<button data-mode="apps" aria-pressed="false">App ratings</button>
+<button data-mode="orders" aria-pressed="true">Order reports</button></div>
+<button data-do="export" class="export" aria-label="Export data"><span data-i="download"></span><span>Export</span></button></div>
+</header>
+<div id="studio" hidden></div>
+<section id="ribbon">
+<button data-do="directory" class="browseapps"><span data-i="grid"></span>All 16 apps</button>
+<div id="statusarea" role="status"><i></i><span id="sync"></span></div>
+<button id="check" data-do="refreshStore" aria-label="Refresh App Store data" title="Refresh India App Store ratings"></button>
+<label class="selectbox"><span data-i="calendar"></span><select aria-label="Financial year" id="year"></select><span data-i="down"></span></label>
+</section>
+<section class="stage" aria-label="Selected platform performance">
+<div id="rider"></div><div class="kpiwrap" aria-live="polite" id="metrics"></div>
+</section>
+<div class="cards" id="cards"></div>
+<div class="charts">
+<section class="chart trend"><div class="chead"><h2>Order trend</h2><button data-do="trend" aria-label="Expand order trend"><span data-i="expand"></span></button></div>
+<p class="caption">Annual orders in crore</p><div id="trend" class="plot"></div><div class="legend" id="trendlegend"></div></section>
+<section class="chart users"><div class="chead"><h2>Monthly users</h2><button data-do="users" aria-label="Expand monthly users"><span data-i="expand"></span></button></div>
+<p class="caption" id="usercap"></p><div id="users" class="plot"></div><div class="legend" id="userlegend"></div></section>
+<section class="chart share"><div class="chead"><h2>Order split</h2><button data-do="share" aria-label="Expand order split"><span data-i="expand"></span></button></div>
+<p class="caption" id="sharecap"></p><div id="donut"></div><div id="sharelegend" class="legend"></div></section>
+</div>
+<footer><button data-do="sources"><span data-i="info"></span><span id="guidance"></span></button><button class="viewall" data-do="apps"><span data-i="book"></span>All 16 sources</button></footer>
+</main></div>
+<dialog id="popup" aria-labelledby="mtitle"><div class="dialoghead"><h2 id="mtitle"></h2><button class="close" aria-label="Close" data-do="close"><span data-i="close"></span></button></div><div id="inside"></div></dialog>
+<div id="tip" role="tooltip" hidden></div>
+</body></html>
