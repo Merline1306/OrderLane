@@ -1,0 +1,11 @@
+﻿platform,fiscal_end,basis,orders_m,avg_monthly_users_m,yoy_pct,source_url
+Swiggy,2022,Completed,454.1,9.9,,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Zomato,2022,"Placed, including cancellations",535.2,14.7,,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Swiggy,2023,Completed,516.9,11.6,13.83,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Zomato,2023,"Placed, including cancellations",647.0,17.0,20.89,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Swiggy,2024,Completed,577.7,12.7,11.76,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Zomato,2024,"Placed, including cancellations",753.0,18.4,16.38,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Swiggy,2025,Completed,628.9,14.7,8.86,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Zomato,2025,"Placed, including cancellations",853.0,20.6,13.28,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Swiggy,2026,Completed,714.3,17.5,13.58,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
+Zomato,2026,"Placed, including cancellations",979.0,24.3,14.77,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf#page=196
