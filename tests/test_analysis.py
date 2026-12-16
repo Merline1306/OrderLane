@@ -110,7 +110,15 @@ class OrderLaneTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             run.build(root)
-            html = (root / "index.html").read_text(encoding="utf-8")
+            primary = (root / "index.html").read_text(encoding="utf-8")
+            self.assertIn("const pages=['Overview','Market','Battle','Reviews','Cities','Prices','Forecast','Monitor']", primary)
+            self.assertIn("let ratings=snapshot,view='orders'", primary)
+            self.assertIn("let selected=0,yi=4;", primary)
+            self.assertIn('id="rider"', primary)
+            self.assertIn('id="board"', primary)
+            self.assertIn('const OL_SERVER=false;', primary)
+            self.assertNotIn('src="board.js"', primary)
+            html = (root / "outputs/price_analysis.html").read_text(encoding="utf-8")
             data = json.loads(re.search(r'application/json">(.+?)</script>', html)[1])
             self.assertEqual(len(data["bills"]), 57)
             file = root / "outputs/orderlane.sqlite"
