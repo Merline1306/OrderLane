@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 import ratings as app_store
+import dashboard
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "OrderLane_Published_Prices.csv"
@@ -143,8 +144,9 @@ def build(destination=ROOT):
                [("pairs", pairs), ("bills", audit), ("summary", kpis),
                 ("growth", growth), ("coverage", coverage), ("ratings", ratings)]}
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    tpl = (ROOT / "web/template.html").read_text(encoding="utf-8")
-    (destination / "index.html").write_text(tpl.replace("__ORDERS__", encoded), encoding="utf-8")
+    tpl = (ROOT / "web/price_analysis.html").read_text(encoding="utf-8")
+    (out / "price_analysis.html").write_text(tpl.replace("__ORDERS__", encoded), encoding="utf-8")
+    dashboard.build(destination)
     print(f"{len(audit)} bills | {len(pairs)} survey pairs | {int(audit.needs_review.sum())} exceptions")
     print(exports["scorecard"][["scope", "single_total_inr", "basket_total_inr",
                                 "saving_inr", "saving_pct"]].to_string(index=False))
